@@ -1,7 +1,10 @@
 # Recovering a Planar Brownian Range from Half-Plane Times
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25506626.svg)](https://doi.org/10.5281/zenodo.25506626)
+
 **Research draft (7 pages, December 2026) — Open for expert mathematical scrutiny**
 
+- **Archived preprint (Zenodo DOI):** [`10.5281/zenodo.25506627`](https://doi.org/10.5281/zenodo.25506627) (all versions: [`10.5281/zenodo.25506626`](https://doi.org/10.5281/zenodo.25506626))
 - **Manuscript (PDF):** [`halfplane_reconstruction.pdf`](halfplane_reconstruction.pdf)
 - **LaTeX source:** [`halfplane_reconstruction.tex`](halfplane_reconstruction.tex) (requires [`notes.sty`](notes.sty))
 - **Independent numerical verification:** [`verify_numerics.py`](verify_numerics.py)
