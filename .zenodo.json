@@ -1,0 +1,25 @@
+{
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "title": "Recovering a Planar Brownian Range from Half-Plane Times",
+  "description": "Research draft (7 pages, December 2026) presenting a candidate proof that for standard planar Brownian motion B on [0,1] started at the origin, the countable dyadic family of labelled open half-plane occupation times H(a) almost surely Borel-determines the full planar occupation measure, the compact range B[0,1], and the endpoint B_1—yielding a candidate disproof of Conjecture 1.3 of Pemantle, Peres, Pitman, and Yor (Electron. J. Probab. 6, 2001). Includes LaTeX source, compiled PDF, and an independent Python numerical verification script. Provenance and AI use: developed with AI assistance for proof discovery, exposition, and independent cross-checking (cross-model adversarial audit and Monte Carlo checks of Sections 1–3 and 6); not yet human peer-reviewed or formally verified.",
+  "creators": [
+    {
+      "name": "okbunnyrenard"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "planar Brownian motion",
+    "half-plane occupation time",
+    "angular occupation measure",
+    "local time",
+    "quadratic variation",
+    "cut points",
+    "Pemantle-Peres-Pitman-Yor conjecture",
+    "probability theory"
+  ],
+  "notes": "Research draft (December 2026), not yet human peer-reviewed or formally verified. Manuscript, TeX source, PDF, and documentation are licensed under CC BY 4.0; verify_numerics.py is licensed under MIT."
+}

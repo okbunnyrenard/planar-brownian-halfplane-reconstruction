@@ -1,0 +1,215 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{notes}
+\newcommand{\shorttitle}{Planar Brownian reconstruction}
+\fancyhead[L]{\sffamily\small\color{teal}\bfseries PROBABILITY}
+\hypersetup{pdftitle={Recovering a planar Brownian range from half-plane times}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\nrm}[1]{\lVert#1\rVert}
+\begin{document}
+\worktitle{Recovering a planar Brownian range\\ from half-plane times}{Proof note \quad / \quad 21 December 2026 \quad / \quad Research draft}
+
+Let $B$ be standard planar Brownian motion from zero, observed up to time 1. Write $B_t=R_t e^{i\Theta_t}$ in a fixed coordinate system, with angles in $\T=\R/(2\pi\mathbb Z)$. Times at the origin have zero Lebesgue measure almost surely. For the \emph{labelled} open half-plane to the left of the ray of angle $a$, put
+\[
+              H(a)=\int_0^1\one_{\{\Theta_t\in(a,a+\pi)\}}\,dt.
+\]
+The interval is taken counterclockwise. The data retain which side is counted.
+
+\begin{theorem}
+The following three objects are almost surely Borel functions of $(H(a): a/\pi\text{ dyadic in }[0,2))$.
+\[
+         \nu=\int_0^1\delta_{B_t}\,dt,\qquad
+         S=B[0,1],\qquad B_1 .
+\]
+There is no Borel map of $\nu$ that recovers the time-parametrized path almost surely.
+\end{theorem}
+
+In particular the proposed nonexistence in Pemantle, Peres, Pitman and Yor [1, Conjecture 1.3] fails. Their datum is the entire angular occupation measure. Each of these half-plane times is its evaluation on a specified semicircle. Their conjecture concerns $S$. They already explain the endpoint implication in the remark after Theorem 1.2 and in Section 5. We include a separate justification of the cut-point issue and spell out the loop-reversal obstruction to recovering time order.
+
+\subhead{Where the sign enters}
+For integers $k\ge0$, let $L_k$ denote the angular density, with respect to angle in radians, of $R_t^{2k}\,dt$. We will recover
+\[
+               D_k(a)=L_k(a)+(-1)^{k+1}L_k(a+\pi),\quad 0\le a\le\pi .
+\]
+The starting value is $D_0=-H'$. The induction uses \emph{mixed} spatial quadratic variations of $D_0$ and $D_k$. A fixed semicircle alone has only a scalar arcsine law. It is the dependence across arbitrarily close angles that supplies the radial data.
+
+\aside{\textbf{Boundary of the result.} If each dividing line reports only the unordered pair of times, $B$ and $-B$ give identical data. For labelled observations $H_{-B}=1-H_B$ almost surely. Page 4 gives the exact inversion and the obstruction.}
+
+\newpage
+\heading{1 \quad An angular increment formula}
+Let $d\beta^r=e_r(\Theta_t)\cdot dB_t$ and $d\beta^\theta=e_\theta(\Theta_t)\cdot dB_t$, using the orthonormal radial and counterclockwise tangent frame. Choose any such frame at zero. Set $m=2k+2$ and
+\[
+ G_a(\theta)=u/2-u^2/(4\pi),\qquad u=(\theta-a)\bmod 2\pi ,
+\]
+with $G'_a(\theta)=1/2-u/(2\pi)$ for $\theta\ne a$ and $G'_a(a)=0$. Thus $\partial_\theta^2G_a=\delta_a-1/(2\pi)$ in distributions. For each $a\in\T$ define the random field
+\begin{align*}
+ F_k(a)&=\frac1{2\pi}\int_0^1 R_t^{m-2}\,dt
+      +2R_1^m G_a(\Theta_1)-m^2\int_0^1R_t^{m-2}G_a(\Theta_t)\,dt\\
+ &\hspace{4mm} -2m\int_0^1R_t^{m-1}G_a(\Theta_t)\,d\beta^r_t
+                -2\int_0^1R_t^{m-1}G'_a(\Theta_t)\,d\beta^\theta_t .
+\end{align*}
+For $I=(a,b]$ of length $h\le1$, $G'_b-G'_a=h/(2\pi)-\one_I$ off $\{a,b\}$, and each fixed ray has zero occupation time almost surely by Fubini. Since $|G_b-G_a|\le h/2$, absorbing the Lipschitz variations in $G_a$ together with the constant $-(h/\pi)\int_0^1 R_t^{m-1}\,d\beta^\theta_t$ piece of $G'_b-G'_a$ into $E_k(I)$, the fourth-moment Burkholder--Davis--Gundy inequality gives $F_k(b)-F_k(a)=2M_k(I)+E_k(I)$, where $M_k(I)=\int_0^1 R_t^{2k+1}\one_I(\Theta_t)\,d\beta^\theta_t$ and $\nrm{E_k(I)}_4\le C_k h$.
+
+\subhead{Uniform fourth moments and continuous versions}
+For $s<t\le1$, $p\ge0$, conditional on $B_s=z$, the expected value of $R_t^p\one_I(\Theta_t)$ is at most
+$C_p h(1+|z|^{p+1})/\sqrt{t-s}$. This follows by integrating the Gaussian density in polar coordinates and bounding its exponential by $\exp(-(r-|z|)^2/(2(t-s)))$. At time $s>0$ the angle is uniform independently of the radius. Integrating over $s<t$ shows
+\[
+   \E\left(\int_0^1 R_t^{4k+2}\one_I(\Theta_t)\,dt\right)^2
+       \le C_k h^2,\qquad \nrm{M_k(I)}_4\le C_k h^{1/2}.
+\]
+The first three terms of $F_k(a)$ are already continuous in $a$ (by dominated convergence for the time integral, since $|G_a|\le\pi/2$). By the fourth-moment estimates above, the two stochastic integrals in $F_k(a)$ have $L^4$ increments $O_k(h)$ and $O_k(h^{1/2})$, respectively, so each admits a continuous (hence jointly $\mathcal{B}(\T)\otimes\mathcal{F}$-measurable) modification on $\T$ by Kolmogorov's criterion. Substituting these continuous modifications defines a continuous version $L_k(a)$ of $F_k(a)$ on $\T$, simultaneously for all $k\ge0$. For every fixed $I=(a,b]$ of length $h\le1$, almost surely
+\begin{equation}\label{inc}
+ L_k(b)-L_k(a)=2M_k(I)+E_k(I),\qquad
+ M_k(I)=\int_0^1 R_t^{2k+1}\one_I(\Theta_t)\,d\beta^\theta_t,\qquad
+ \nrm{E_k(I)}_4\le C_k h .
+\end{equation}
+
+To identify $L_k$ as the angular density of $R_t^{2k}\,dt$, integrate $L_k(a)$ against any smooth periodic test $\phi(a)$. Because the continuous modifications of the two stochastic integrals are jointly measurable and satisfy
+$\int_\T|\phi(a)|\big(\E\int_0^1 R_t^{2m-2}(|G_a(\Theta_t)|^2+|G'_a(\Theta_t)|^2)\,dt\big)^{1/2}\,da<\infty$,
+stochastic Fubini applies directly to both integrals. The resulting $G(\theta)=\int_\T G_a(\theta)\phi(a)\,da$ is smooth in angle with $G''=\phi-\int\phi/(2\pi)$. Apply It\^o's formula to $r^m G(\theta)$, whose Laplacian is $r^{m-2}(m^2G+G'')$, starting at $\varepsilon>0$ since the origin is polar after time zero, then let $\varepsilon\downarrow0$ using $m=2k+2\ge2$ and finite Brownian moments. This yields $\int_\T\phi(a)L_k(a)\,da=\int_0^1 R_t^{2k}\phi(\Theta_t)\,dt$ almost surely. A countable dense family of smooth periodic tests gives the identification simultaneously for all $k\ge0$.
+
+
+\newpage
+\heading{2 \quad Mixed quadratic variation in angle}
+For a dyadic multiple $x$ of $\pi$ in $[0,\pi]$, use the grid of mesh $h=\pi 2^{-n}$ on $[0,x]$ for $n\ge2$ (so $h\le1$) once $x$ is a grid point. Write $\Delta_I f=f(b)-f(a)$ for its cells. Then simultaneously for all such $x$ and $k\ge0$, almost surely,
+\begin{equation}\label{bracket}
+       \lim_{n\to\infty}\sum_{I\subset(0,x]}
+             \Delta_I D_0\,\Delta_I D_k
+                      =4\int_0^x D_{k+1}(a)\,da .
+\end{equation}
+
+\begin{proof}
+Put $\epsilon_k=(-1)^{k+1}$. In \eqref{inc} the leading martingale for $D_k$, apart from the factor 2, is
+\[
+ N_{k,I}(u)=\int_0^u R_t^{2k+1}
+      \big(\one_I(\Theta_t)+\epsilon_k\one_{I+\pi}(\Theta_t)\big)\,d\beta^\theta_t .
+\]
+The product of the two integrands for indices $0,k$ is
+\[
+       R_t^{2k+2}\big(\one_I(\Theta_t)+\epsilon_{k+1}\one_{I+\pi}(\Theta_t)\big),
+\]
+since $\epsilon_0\epsilon_k=\epsilon_{k+1}$. Hence the sum of their time brackets at 1 is $\int_0^x D_{k+1}$. The two opposite intervals are disjoint up to null times. No independence between the two rays is assumed.
+
+From Section~1, $\E[\langle N_{k,I}\rangle_1^2]\le C_k h^2<\infty$, so each $N_{k,I}$ is a genuine $L^4$-bounded continuous martingale with $\E[\sup_{u\le1} N_{k,I}(u)^4]\le(4/3)^4\E[N_{k,I}(1)^4]\le C_k h^2$ by Burkholder--Davis--Gundy and Doob's $L^4$ maximal inequality. By It\^o's product formula,
+\[
+      Y_I(u)=N_{0,I}(u)N_{k,I}(u)-\langle N_{0,I},N_{k,I}\rangle_u
+            =\int_0^u\big(N_{0,I}(t)\,dN_{k,I}(t)+N_{k,I}(t)\,dN_{0,I}(t)\big)
+\]
+is a continuous local martingale starting at zero with stochastic integrand supported in $I\cup(I+\pi)$ in angle. Using $(a+b)^2\le2(a^2+b^2)$ and Cauchy--Schwarz,
+\[
+      \E[\langle Y_I\rangle_1]
+        \le 2\,\E\!\left[\sup_{t\le1} N_{0,I}(t)^2\,\langle N_{k,I}\rangle_1
+                        +\sup_{t\le1} N_{k,I}(t)^2\,\langle N_{0,I}\rangle_1\right]
+        \le C_k h^2<\infty .
+\]
+Hence $Y_I$ is a genuine square-integrable martingale with $\nrm{Y_I(1)}_2=O_k(h)$. For distinct cells $I,J\subset(0,\pi]$, the supports $I\cup(I+\pi)$ and $J\cup(J+\pi)$ are disjoint, so $\langle Y_I,Y_J\rangle_1=0$ and therefore $\E[Y_I(1)Y_J(1)]=\E[\langle Y_I,Y_J\rangle_1]=0$. Their sum over $I\subset(0,x]$ has $L^2$ norm $O_k(\sqrt h)$.
+
+All terms containing an error from \eqref{inc} have total $L^2$ norm $O_k(\sqrt h)$ by summing the individual $O_k(h^{3/2})$ bounds. Thus the mean square error in \eqref{bracket} is $O_k(h)$, summable over the grid levels. Apply Borel--Cantelli and take a countable intersection.
+\end{proof}
+
+Now $H(a)=\int_a^{a+\pi} L_0$ with continuous integrand, so dyadic differences give $D_0$. Given $D_k$ at grid points, \eqref{bracket} gives the primitive of $D_{k+1}$ there. Dyadic differences again give its continuous derivative, one-sided at the ends. This induction uses only countably many measurable operations.
+
+\subhead{Relation to spatial quadratic variation of line local times}
+Kaspi and Rosen [2] established spatial quadratic variation formulas (carrying the same factor $4$) for planar Brownian local times $L_t^{a,\theta}$ on lines along smooth curves $(a_s,\theta_s)$. For lines rotating through the origin ($a_s\equiv0$), $L_t^{0,\theta}$ is the $R_t^{-1}$-weighted angular local time, whose quadratic variation recovers unweighted sector occupation time. Here the starting datum is instead the unweighted antipodal density difference $D_0=-H'$, so iterating mixed quadratic variations of $D_0$ with $D_k$ raises the radial weight by $R_t^2$ at every step.
+
+\newpage
+\heading{3 \quad Opposite rays and the moment problem}
+Fold each angle to $a_t\in[0,\pi)$, keeping $\sigma_t=1$ on the first semicircle and $-1$ on the other. Thus $B_t=\sigma_t R_t e^{ia_t}$. Introduce the signed measure
+\[
+       \rho=\int_0^1\sigma_t\,\delta_{(a_t,\,\sigma_t R_t^2)}\,dt .
+\]
+For every continuous $q$ on $[0,\pi]$,
+\begin{equation}\label{mom}
+ \int q(a)y^k\,d\rho(a,y)
+       =\int_0^1 q(a_t)\sigma_t^{k+1}R_t^{2k}\,dt
+       =\int_0^\pi q(a)D_k(a)\,da .
+\end{equation}
+Each realization has bounded radius. For two candidate paths use a common finite bound for their radii. On the resulting compact rectangle the integrands in \eqref{mom} span a dense algebra by Stone--Weierstrass. Thus the signed measures coincide whenever the recovered $D_k$ coincide. No deterministic common bound over Brownian paths is required.
+
+For example, at one folded direction masses $p,q$ at signed radii $r,-s$, with $r,s>0$, contribute $p-q$, $pr^2+qs^2$, $pr^4-qs^4$ to the first three moments of $p\delta_{r^2}-q\delta_{-s^2}$. A zero first difference can coexist with a positive next moment. The mixed products recover both kinds of information.
+
+There is no mass at $y=0$. Multiplying $\rho$ by $\sgn(y)$ gives a positive measure whose pushforward by
+\[
+                       (a,y)\longmapsto \sgn(y)\sqrt{|y|}\,e^{ia}
+\]
+is exactly $\nu$. This accounts for both signs, including when the path spends time on both sides of the same family of lines. The support of $\nu$ is the compact range $S$ by continuity of the path.
+
+\subhead{A symmetry check}
+Replacing $B$ by $-B$ negates $D_0$ and complements each labelled observation. At even one fixed angle, equality of these times would require $H(a)=1/2$, a null event by the ordinary arcsine law. With the sides unlabelled, any measurable estimator from the observations has the same value on $B$ and $-B$. If it recovered $B_1$ almost surely, invariance of Wiener measure under negation would force $B_1=-B_1$ almost surely. Recovery of $S$ from such data would also imply endpoint recovery by the argument below.
+
+\subhead{Why measurability needs a separate argument}
+Moment uniqueness concerns two paths in a common full-measure set. The same will be true of our endpoint argument. Section 5 turns both uniqueness statements into Borel maps without selecting a representative path or assuming that a topological operation on arbitrary compact sets is Borel.
+
+\newpage
+\heading{4 \quad A separation estimate for the endpoint}
+A cut point of $S$ means a point $z$ for which $S\setminus\{z\}$ is disconnected. To connect this definition to the order of visits, we use the planar intersection exponent [3, Theorem 1.1].
+
+\begin{lemma}
+Almost surely there is no point $z$ with four distinct one-sided path segments starting at visits to $z$ at interior times, paired so that in each pair the two segments are disjoint after deletion of their starting times. Distinct means different choices of time and side. All segments must have positive duration.
+\end{lemma}
+\begin{proof}
+By [3], two independent planar Brownian motions started one unit apart have disjoint traces up to time $t$ with probability $t^{-5/8+o(1)}$. By scaling, for starts in a disk of radius $r$, the probability for any fixed duration $b>0$ is $O_b(r^{9/8})$, uniformly in the starts. Indeed their separation is at most $2r$.
+
+Bound the location of $z$ by a fixed integer $N$. Group the four sides by their $k$ distinct visit times, $2\le k\le4$. Choose rational $b>0$ small enough that each segment lasts at least $2b$, the times are separated by $5b$, and they are more than $2b$ from 0 and 1. Use a time grid of mesh $u^2$ and a spatial grid of mesh $r=u^{99/100}$, where $u=2^{-n}$ with $u^2<b/2$. Brownian paths are almost surely H\"older of order $0.497$. Denote the $k$ time cells containing the visits in increasing order by $[l_i,r_i]$, $1\le i\le k$ (if an exact grid visit occurs, take the two adjacent grid points strictly bracketing it, with gap $r_i-l_i=2u^2$). For all large $n$ all $2k$ endpoints $B_{l_i},B_{r_i}$ lie in one common disk $D$ of radius $3r$ about a spatial grid point in $[-N,N]^2$. From $l_i$ run backwards for $b$ if the left side is required, and from $r_i$ run forwards for $b$ if the right side is required. Since $u^2<b/2$, both runs are subsegments of the requested sides.
+
+For fixed cells, disk $D$, and side assignments the probability is at most
+\[
+                          C_b\,r^{2k} r^{9/4}.
+\]
+To see this, include both runs at every cell, dropping conditions on unused sides. Since $u^2<b/2$, the initial gap from time $0$ to $l_1-b$ has length at least $b/2$ and each interior gap $(l_{i+1}-b)-(r_i+b)$ between extended cells has length at least $2b$, so the heat kernels across these gaps are uniformly bounded by a constant $C_b$. Replace them by $C_b$. By symmetry of the heat kernel each remaining block has Lebesgue measure for the left-end position, a transition of duration $u^2$ or $2u^2$ to the right end, and independent Brownian runs of duration $b$ outwards from the two ends. Restricting all $2k$ endpoints $B_{l_i},B_{r_i}$ to $D$ makes this dominating measure finite (total mass at most $C_b^k|D|^k$), so the bound extends from cylinder events to all Borel events of the outward runs by the monotone class theorem. Each left-end integral costs $|D|=O(r^2)$ and the middle transition has mass at most one. Apply the two independent pair bounds uniformly over starts in $D$.
+
+The union bound over the $O(N^2r^{-2})$ spatial grid points, the $O(u^{-2k})$ time-cell choices, and the side assignments is $O_{b,N}(r^{-2}u^{-2k}r^{2k+9/4})=o(1)$ even for $k=4$. The assumed segments would give these grid events at every sufficiently fine scale. Take a countable union over the fixed bounds and assignments.
+\end{proof}
+
+
+\newpage
+\heading{5 \quad From the range to the endpoint}
+Almost surely $B_0$ and $B_1$ are distinct and each is visited only once, by polarity and time reversal. Neither is a cut point, since removing either leaves the continuous image of an interval. By Burdzy [4, Theorem 2.2] applied to $B_1-B_{1-t}$, there are cut times tending to 1 with unique visits and disjoint strict past and future. Their points are cut points of $S$ since the two compact time pieces meet only at the common point. Thus $B_1$ is a limit of distinct cut points.
+
+Conversely let $z$ be a cut point. Split $S\setminus\{z\}$ into two nonempty relatively open parts. Their time preimages $U,V$ are open in $[0,1]$ and their union is dense, since almost surely the path has no constant interval. Their closures meet, by connectedness. Each meeting time is a visit to $z$. Since $z\notin\{B_0,B_1\}$ and $B_0,B_1$ are visited only once, every visit to $z$ lies strictly in $(0,1)$.
+
+There can be only one meeting time. Otherwise in each of two disjoint neighbourhoods compactly contained in $(0,1)$ choose a time in $U$ and one in $V$. Between these times take the first and last visit to $z$. Run from the first backwards to the earlier chosen time, and from the last forwards to the later one. The two open-at-start segments lie in different parts and are disjoint. This works also when first and last coincide. The two neighbourhoods contradict the lemma.
+
+Consequently there is a time $\tau$ with the images before and after $\tau$ disjoint except possibly at $z$. Indeed on each side of the unique meeting time, the closures cover the interval disjointly, so only one part occurs there. Both parts must occur somewhere. Now let distinct cut points $z_i$ tend to $z_*$ and pass to a subsequence with $\tau_i\to t$. Then $B_t=z_*$. If $0<t<1$, no $s<t<u$ can satisfy $B_s=B_u$, since their common value would have to equal $z_i$ for every large $i$. The two compact time pieces meet only at $z_*$ and neither is a singleton. Thus $z_*$ is a cut point. This proves that $B_1$ is the unique nonzero limit of distinct cut points that is itself not a cut point.
+
+\subhead{Borel recovery}
+Draw two paths independently conditional on the countable data, using a regular conditional distribution on continuous path space. Both have Wiener marginals and their data agree almost surely. The proof gives equal occupation measures, ranges and endpoints. These are Borel path functionals into Polish target spaces $Y$: probability measures $\mathcal{M}_1(\R^2)$ with the weak topology, nonempty compact sets $\mathcal{K}(\R^2)$ with the Hausdorff metric, and $\R^2$. For each output, let $\mu$ be its conditional law given the data. Because two conditionally independent copies agree almost surely, $\mu(A)\in\{0,1\}$ almost surely for each fixed Borel set $A\subset Y$. Covering $Y$ for each $m\ge1$ by countably many closed balls of radius $1/m$, on a full-measure event there is for each $m$ a closed ball $K_m$ of radius $1/m$ with $\mu(K_m)=1$; the intersections $C_m=\bigcap_{j=1}^m K_j$ are nonempty closed sets with $\mu(C_m)=1$ and diameters at most $2/m$, so by completeness of a compatible metric on the Polish space $Y$, $\bigcap_{m\ge1}C_m$ is a singleton $\{y\}$ and $\mu=\delta_y$ almost everywhere. Moreover, by Prokhorov's theorem the point-mass embedding $\iota\colon Y\to\mathcal{P}(Y)$, $y\mapsto\delta_y$, is a homeomorphism onto a closed (hence Borel) subset of $\mathcal{P}(Y)$ under the weak topology, so $\iota^{-1}$ is continuous (hence Borel) on $\iota(Y)$. Composing the Borel conditional-law kernel with $\iota^{-1}$ on $\iota(Y)$ and extending by a fixed value elsewhere proves the theorem. The same argument conditional on $S$ alone gives a Borel endpoint map.
+
+\newpage
+\heading{6 \quad The obstruction to recovering time order}
+Conditioning on a loop at two \emph{fixed} times is singular. To implement the loop idea of [1, p.\ 4] in the plane, mix the times over $D=[1/8,1/4]\times[3/4,7/8]$. With $p_t$ the planar heat kernel, use Gaussian conditioning to define a nonzero finite measure on times and paths
+\[
+       ds\,dt\,p_{t-s}(0)\,\mathbb P(dB\mid B_t-B_s=0),\qquad(s,t)\in D.
+\]
+Its path marginal is absolutely continuous with respect to Wiener measure. Indeed the densities $Z_\epsilon=\int_D p_\epsilon(B_t-B_s)\,ds\,dt$ give weak convergence to this marginal by Gaussian regression and dominated convergence on bounded continuous tests. They are bounded in $L^2$. For two intervals $I=[s,t],I'=[s',t']$ the expectation of the kernel product equals
+\[
+  \frac{(2\pi)^{-2}}{(|I|+\epsilon)(|I'|+\epsilon)-|I\cap I'|^2}
+      \ \le\ \frac{C}{|s-s'|+|t-t'|}.
+\]
+The overlap is at least $1/2$, and the bound is integrable on $D^2$. A weak $L^2$ subsequential limit therefore gives the density.
+
+Reversing the segment $[s,t]$ preserves this joint measure by Brownian bridge symmetry. The bridge values one and three quarters of the way through differ almost surely. Thus the path changes and its occupation measure stays fixed. Any almost sure reconstruction would hold for both paths by absolute continuity, a contradiction.
+
+\subhead{Scope}
+The proposed steps are \eqref{bracket} and \eqref{mom}. No stability to noise or finite angular resolution is claimed. Endpoint recovery from a range is inherited from [1]. Section~4 avoids inferring the special intervening-subpath condition before [5, Theorem 1.4] from an arbitrary topological disconnection.
+
+\subhead{Priority screen through 21 December 2026}
+We checked Conjecture~1.3 and Section~5 in both the journal and 2004 arXiv versions of [1]. Indexed forward citations in \href{https://openalex.org/W2153267019}{OpenAlex} and \href{https://www.semanticscholar.org/paper/04272f15610b10a5889f07e2c6a18d49b373f5e0}{Semantic Scholar} yielded four distinct titles; the post-2004 records are \href{https://doi.org/10.4171/022-3/28}{Dembo's survey}, Ernst and Shepp [6] (quadrant times), and Troscheit [7] (Brownian images), none of which yields the planar angular-measure recovery proved here. Searches on spatial quadratic variation of angular and line local times also identified Kaspi and Rosen [2] as the closest structural precedent (see Section~2), which treats $R_t^{-1}$-weighted line local times rather than iterating mixed variations of unweighted $L_0$ and does not address [1, Conjecture 1.3]. No prior proof was found; this limited negative search cannot certify priority.
+
+\subhead{Provenance and AI use}
+This research draft was developed with AI assistance for proof discovery, exposition, and independent verification (cross-model adversarial audit and Monte Carlo checks of Sections~1--3 and~6). It has not yet undergone human peer review or formal verification.
+
+\vspace{2pt}
+{\small\setlength{\parskip}{2pt plus 0.5pt minus 0.5pt}
+\refentry{1}{R. Pemantle, Y. Peres, J. Pitman and M. Yor, \href{https://doi.org/10.1214/EJP.v6-83}{Where Did the Brownian Particle Go?}, Electron. J. Probab. 6 (2001), paper 10. \href{https://arxiv.org/pdf/math/0404097}{arXiv version}, pp.\ 4--5 and Section 5.}
+\refentry{2}{H. Kaspi and J. Rosen, \href{https://www.numdam.org/item/SPS_2000__34__171_0/}{$p$-variation for families of local times on lines}, S\'eminaire de Probabilit\'es XXXIV, Lecture Notes in Math.\ 1729, Springer (2000), pp.\ 171--184.}
+\refentry{3}{G. F. Lawler, O. Schramm and W. Werner, \href{https://arxiv.org/pdf/math/0003156}{Values of Brownian intersection exponents II. Plane exponents}, Theorem 1.1 with $n=2$.}
+\refentry{4}{K. Burdzy, \href{https://digital.lib.washington.edu/bitstreams/9f518d6e-986f-49c1-bed4-a04c1b19733f/download}{Cut points on Brownian paths}, Ann. Probab. 17 (1989), Theorem 2.2.}
+\refentry{5}{K. Burdzy and G. F. Lawler, \href{https://digital.lib.washington.edu/bitstreams/9b1f53b5-4427-4a5c-b0e2-f49136700f9b/download}{Non-intersection exponents for Brownian paths. Part II}, Ann. Probab. 18 (1990), definition before Theorem 1.4.}
+\refentry{6}{P. Ernst and L. Shepp, \href{https://arxiv.org/pdf/1602.07605}{On occupation times of the first and third quadrants for planar Brownian motion}, Section 3, remark 2.}
+\refentry{7}{S. Troscheit, \href{https://arxiv.org/pdf/2610.16339}{Distinguishing sets and measures from their planar Brownian images} (2026), Section 1.3.}
+}
+\end{document}
