@@ -36,25 +36,25 @@ In particular, this gives a candidate **disproof of Conjecture 1.3** of Pemantle
 
 ## Proof Overview
 
-1. **Section 1 — Angular increment formula:** Polar Itô's formula applied to $`r^{2k+2} G_a(\theta)`$ yields continuous angular densities $`L_k`$ of $`R_t^{2k}\,dt`$ whose increments on an arc $I=(a,b]$ of length $h \le 1$ satisfy
+**1. Section 1 — Angular increment formula:** Polar Itô's formula applied to $`r^{2k+2} G_a(\theta)`$ yields continuous angular densities $`L_k`$ of $`R_t^{2k}\,dt`$ whose increments on an arc $I=(a,b]$ of length $h \le 1$ satisfy
 
-   ```math
-   L_k(b) - L_k(a) = 2\int_0^1 R_t^{2k+1}\mathbf{1}_I(\Theta_t)\,d\beta_t^\theta + E_k(I), \qquad \|E_k(I)\|_4 \le C_k h.
-   ```
+```math
+L_k(b) - L_k(a) = 2\int_0^1 R_t^{2k+1}\mathbf{1}_I(\Theta_t)\,d\beta_t^\theta + E_k(I), \qquad \|E_k(I)\|_4 \le C_k h.
+```
 
-2. **Section 2 — Mixed spatial quadratic variation ladder:** Starting from $`D_0 = -H' = L_0(a) - L_0(a+\pi)`$, iterated mixed spatial quadratic variations along dyadic grids recover the alternating antipodal combinations $`D_k(a) = L_k(a) + (-1)^{k+1}L_k(a+\pi)`$ for every $k \ge 0$:
+**2. Section 2 — Mixed spatial quadratic variation ladder:** Starting from $`D_0 = -H' = L_0(a) - L_0(a+\pi)`$, iterated mixed spatial quadratic variations along dyadic grids recover the alternating antipodal combinations $`D_k(a) = L_k(a) + (-1)^{k+1}L_k(a+\pi)`$ for every $k \ge 0$:
 
-   ```math
-   \lim_{n\to\infty}\sum_{I\subset(0,x]} \Delta_I D_0\,\Delta_I D_k = 4\int_0^x D_{k+1}(a)\,da.
-   ```
+```math
+\lim_{n\to\infty}\sum_{I\subset(0,x]} \Delta_I D_0\,\Delta_I D_k = 4\int_0^x D_{k+1}(a)\,da.
+```
 
-   - *Related precedent:* Kaspi & Rosen (*Séminaire de Probabilités XXXIV*, 2000, pp. 171–184) proved spatial quadratic variation formulas with the same factor $4$ for planar Brownian line local times $L_t^{a,\theta}$, corresponding for $a=0$ to $R_t^{-1}$-weighted angular local times; here we start from unweighted $D_0$ and iterate mixed variations to climb the radial moment ladder $R_t^{2k}$.
+> *Related precedent:* Kaspi & Rosen (*Séminaire de Probabilités XXXIV*, 2000, pp. 171–184) proved spatial quadratic variation formulas with the same factor $4$ for planar Brownian line local times $`L_t^{a,\theta}`$, corresponding for $a=0$ to $`R_t^{-1}`$-weighted angular local times; here we start from unweighted $`D_0`$ and iterate mixed variations to climb the radial moment ladder $`R_t^{2k}`$.
 
-3. **Section 3 — Signed-measure moment inversion:** Folding angles to $[0,\pi)$ with sign $`\sigma_t \in \{\pm 1\}`$ encodes $\nu$ into the compactly supported signed measure $`\rho = \int_0^1 \sigma_t \delta_{(a_t,\sigma_t R_t^2)}\,dt`$, whose moments are exactly $`\int q(a)D_k(a)\,da`$. Stone–Weierstrass recovers $\rho$, hence $\nu$ and $`S = \mathrm{supp}(\nu)`$.
+**3. Section 3 — Signed-measure moment inversion:** Folding angles to $[0,\pi)$ with sign $`\sigma_t \in \{\pm 1\}`$ encodes $\nu$ into the compactly supported signed measure $`\rho = \int_0^1 \sigma_t \delta_{(a_t,\sigma_t R_t^2)}\,dt`$, whose moments are exactly $`\int q(a)D_k(a)\,da`$. Stone–Weierstrass recovers $\rho$, hence $\nu$ and $`S = \mathrm{supp}(\nu)`$.
 
-4. **Sections 4–5 — Cut-point endpoint recovery & Borel measurability:** Using the Lawler–Schramm–Werner intersection exponent $\zeta_2 = 5/8$ ($\xi(1,1)=5/4$) and Burdzy (1989) cut times, $B_1$ is characterized as the unique nonzero limit of distinct topological cut points of $S$ that is not itself a cut point (closing a citation gap in PPPY Section 5's use of Burdzy–Lawler 1990 Theorem 1.4). Polish-space regular conditional distributions convert pathwise uniqueness into Borel maps.
+**4. Sections 4–5 — Cut-point endpoint recovery & Borel measurability:** Using the Lawler–Schramm–Werner intersection exponent $`\zeta_2 = 5/8`$ ($\xi(1,1)=5/4$) and Burdzy (1989) cut times, $`B_1`$ is characterized as the unique nonzero limit of distinct topological cut points of $S$ that is not itself a cut point (closing a citation gap in PPPY Section 5's use of Burdzy–Lawler 1990 Theorem 1.4). Polish-space regular conditional distributions convert pathwise uniqueness into Borel maps.
 
-5. **Section 6 — Loop-reversal obstruction:** Mixing planar Brownian bridges over $D = [1/8, 1/4] \times [3/4, 7/8]$ yields an $L^2$-density law absolutely continuous with respect to Wiener measure that is invariant under loop reversal, ruling out time-order recovery from $\nu$.
+**5. Section 6 — Loop-reversal obstruction:** Mixing planar Brownian bridges over $D = [1/8, 1/4] \times [3/4, 7/8]$ yields an $L^2$-density law absolutely continuous with respect to Wiener measure that is invariant under loop reversal, ruling out time-order recovery from $\nu$.
 
 ---
 
